@@ -1,0 +1,16 @@
+.direnv/
+.bep-preloader-src/
+.decompiled/
+.decompiled-all/
+.decompiled-rcg/
+bin/
+dist/
+external/
+obj/
+TestResults/
+*.log
+*.user
+*.suo
+.DS_Store
+.idea/
+.vscode/

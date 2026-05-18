@@ -1,0 +1,8 @@
+{
+  "SpeedEnabled": true,
+  "SpeedMultiplier": 0.5,
+  "InfinitePipe": true,
+  "JinEnabled": true,
+  "JinAmount": 99999,
+  "ReloadKey": "Backslash"
+}
