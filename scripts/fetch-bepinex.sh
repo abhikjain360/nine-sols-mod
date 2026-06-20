@@ -2,7 +2,13 @@
 set -euo pipefail
 
 version="5.4.23.5"
-archive="BepInEx_macos_universal_${version}.zip"
+# Nine Sols on Linux is the Windows build run under Proton, so it needs the
+# Windows x64 BepInEx (winhttp.dll doorstop), not a native Linux loader.
+case "$(uname -s)" in
+  Darwin) archive="BepInEx_macos_universal_${version}.zip" ;;
+  Linux)  archive="BepInEx_win_x64_${version}.zip" ;;
+  *)      archive="BepInEx_win_x64_${version}.zip" ;;
+esac
 url="https://github.com/BepInEx/BepInEx/releases/download/v${version}/${archive}"
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 external="${root}/external"

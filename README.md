@@ -39,6 +39,46 @@ Launch with BepInEx:
 
 On Apple Silicon the launcher defaults to Rosetta/x86_64 because BepInEx 5's Harmony/MonoMod preloader patches crash against this game's arm64 Unity Mono runtime.
 
+## Linux Install (Steam Proton)
+
+On Linux, Nine Sols is the Windows Mono build run through Proton, so it uses the
+**Windows x64** BepInEx with a `winhttp.dll` doorstop. The scripts detect Linux
+automatically.
+
+```sh
+./scripts/install-mod.sh
+```
+
+By default this installs into:
+
+```text
+~/.local/share/Steam/steamapps/common/Nine Sols
+```
+
+Set `GAME_DIR` if your Steam library lives elsewhere.
+
+Then set the game's Steam launch options so Proton loads BepInEx's `winhttp.dll`
+(Steam > Nine Sols > Properties > General > Launch Options):
+
+```text
+WINEDLLOVERRIDES="winhttp=n,b" %command%
+```
+
+Launch through Steam, or:
+
+```sh
+./scripts/run-game.sh   # runs: steam -applaunch 1809540
+```
+
+The BepInEx log is at:
+
+```text
+~/.local/share/Steam/steamapps/common/Nine Sols/BepInEx/LogOutput.log
+```
+
+Look for lines from `NineSolsAssist.Patcher` and `NineSolsAssist.Runtime`. The
+config file is `Nine Sols/BepInEx/config/NineSolsAssist.json`.
+
 ## Windows Install
 
 This should work on Windows if the Windows copy of Nine Sols is the Mono Unity build. Check for this file:

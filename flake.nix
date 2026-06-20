@@ -28,6 +28,10 @@
               dotnet-sdk_8
               ilspycmd
               jq
+              # curl + perl are used by scripts/fetch-bepinex.sh and
+              # scripts/install-mod.sh; pin them so the shell is self-contained.
+              curl
+              perl
               unzip
               zip
             ];
